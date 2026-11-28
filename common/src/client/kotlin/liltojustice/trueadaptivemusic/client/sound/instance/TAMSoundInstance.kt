@@ -1,5 +1,6 @@
 package liltojustice.trueadaptivemusic.client.sound.instance
 
+import liltojustice.trueadaptivemusic.Logger
 import liltojustice.trueadaptivemusic.client.TAMClient
 import liltojustice.trueadaptivemusic.client.music.pack.MusicLoadException
 import liltojustice.trueadaptivemusic.client.sound.FFmpeg
@@ -110,7 +111,10 @@ abstract class TAMSoundInstance(
                         } ?: TruncatedAudioStream(JOrbisAudioStream(inputStreamGetter()))
                     }
                 }
-                catch (_: Exception) {
+                catch (e: Exception) {
+                    Logger.logError(
+                        "Failed to load audio stream with ffmpeg: ${e.message}\n${e.stackTraceToString()}")
+
                     return TruncatedAudioStream(JOrbisAudioStream(inputStreamGetter()))
                 }
             }
