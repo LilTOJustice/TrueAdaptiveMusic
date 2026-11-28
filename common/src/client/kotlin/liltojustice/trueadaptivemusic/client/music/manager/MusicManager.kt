@@ -15,7 +15,7 @@ import liltojustice.trueadaptivemusicapi.trigger.event.input.EventInput
 import liltojustice.trueadaptivemusicapi.trigger.event.type.EventTypeBase
 import net.minecraft.client.Minecraft
 import net.minecraft.client.OptionInstance
-import net.minecraft.client.resources.sounds.SimpleSoundInstance
+import net.minecraft.client.resources.sounds.AbstractSoundInstance
 import net.minecraft.sounds.SoundEvent
 import net.minecraft.sounds.SoundSource
 import net.minecraft.world.phys.Vec3
@@ -458,7 +458,7 @@ class MusicManager(private val minecraft: Minecraft) {
             return try {
                 minecraft.soundManager.soundEngine.instanceToChannel.keys.any { instance ->
                     ((instance.source == SoundSource.RECORDS)
-                            && (instance is SimpleSoundInstance)
+                            && (instance is AbstractSoundInstance)
                             && (minecraft.player?.let {
                         Vec3(instance.x, instance.y, instance.z)
                             .distanceToSqr(it.position()) <
