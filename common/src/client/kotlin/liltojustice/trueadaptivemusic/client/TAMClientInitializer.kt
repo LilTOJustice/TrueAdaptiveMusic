@@ -661,7 +661,7 @@ object TAMClientInitializer {
         suggestedPackDownloadCoroutineScope.launch {
             try {
                 val pack = extensions
-                    .packFetcher(true)?.packs?.firstOrNull { it == suggestedPack } ?: return@launch
+                    .packFetcher(true)?.packs?.firstOrNull { suggestedPack == it } ?: return@launch
                 extensions.packDownloader(pack, Reference(0F))
                 TAMClient.musicPack = MusicPack.fromFile(pack.getFilePath())
             }
