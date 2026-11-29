@@ -95,9 +95,12 @@ dependencies {
     implementation 'dev.nyon:KotlinLangForge:2.14.1-k2.4.20-3.1+neoforge'
     api "io.github.liltojustice:TrueAdaptiveMusicAPI-neoforge-${tam_api_mc_target}:${tam_api_version}"
     jarJar "io.github.liltojustice:TrueAdaptiveMusicAPI-neoforge-${tam_api_mc_target}:${tam_api_version}"
-    implementation 'org.reflections:reflections:0.10.2'
+    implementation 'io.github.classgraph:classgraph:6.0.2'
     implementation 'org.javassist:javassist:3.33.0-GA'
-    jarJar 'org.reflections:reflections:0.10.2'
+    jarJar 'io.github.classgraph:classgraph:6.0.2'
+    jarJar 'io.github.classgraph:classgraph-base:6.0.2'
+    jarJar 'io.github.classgraph:classgraph-vfs:6.0.2'
+    jarJar 'io.github.classgraph:classgraph-classpath:6.0.2'
     jarJar 'org.javassist:javassist:3.33.0-GA'
 }
 

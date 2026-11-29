@@ -1,30 +1,32 @@
 package liltojustice.trueadaptivemusic.client.cache
 
+import io.github.classgraph.ClassGraph
 import liltojustice.trueadaptivemusic.Logger
 import liltojustice.trueadaptivemusic.client.cache.ticker.types.LastNonRiverBiomeCacheTicker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.screens.Screen
 import net.minecraft.core.Holder
 import net.minecraft.world.level.biome.Biome
-import org.reflections.Reflections
-import org.reflections.scanners.Scanners
 
 object TAMClientCache {
-    val screenClasses = run {
-        try {
-            Reflections(Scanners.SubTypes)
-                .getSubTypesOf(Screen::class.java)
-                .mapNotNull { it.kotlin.qualifiedName }
-        }
-        catch (t: Throwable) {
-            Logger.logError(
-                "Failed to get Screen subtypes for Screen predicate." +
-                        "\nError: ${t.message}\n${t.stackTraceToString()}"
-            )
+    val screenClasses: List<String>
+        get() {
+            return (screenClassCache ?: try {
+                ClassGraph()
+                    .enableClassInfo()
+                    .enableClassLoaders(Screen::class.java.classLoader)
+                    .scan()
+                    .getAllSubclasses(Screen::class.java)
+                    .mapNotNull { it.name }
+            } catch (t: Throwable) {
+                Logger.logError(
+                    "Failed to get Screen subtypes for Screen predicate." +
+                            "\nError: ${t.message}\n${t.stackTraceToString()}"
+                )
 
-            emptyList()
+                emptyList()
+            }).also { screenClassCache = it }
         }
-    }
 
     val lastNonRiverBiome: Holder<Biome>?
         get() = lastNonRiverBiomeCacheTicker.getValue()
@@ -33,6 +35,7 @@ object TAMClientCache {
 
     private var initialized = false
     private var lastNonRiverBiomeCacheTicker = LastNonRiverBiomeCacheTicker()
+    private var screenClassCache: List<String>? = null
 
     fun init() {
         if (initialized) {
