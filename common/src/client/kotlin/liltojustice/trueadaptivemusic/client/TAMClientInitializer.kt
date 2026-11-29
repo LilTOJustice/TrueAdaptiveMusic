@@ -548,10 +548,23 @@ object TAMClientInitializer {
         TAMAPI.registerInputWidget(
             { type -> isScreenIdentifier(type) },
             { prompt, _, outArgs, arg, tooltipText, onChange ->
+                val screenIdentifiers = TAMClientCache.screenClasses.map { ScreenPredicate.ScreenIdentifier(it) }
+                val counts = mutableMapOf<String, Int>()
+                screenIdentifiers.forEach {
+                    counts[it.id] = (counts[it.id] ?: 0) + 1
+                }
+
                 MultiSelectDropdownWidget(
-                    TAMClientCache.screenClasses.map { ScreenPredicate.ScreenIdentifier(it) },
+                    screenIdentifiers,
                     0,
-                    getDisplay = { it.id },
+                    getDisplay = {
+                        if ((counts[it.id] ?: 0) > 1) {
+                            it.id
+                        }
+                        else {
+                            it.id.split('.').last()
+                        }
+                    },
                     onChange = { selected ->
                         outArgs[arg.index] = selected
                         onChange()
