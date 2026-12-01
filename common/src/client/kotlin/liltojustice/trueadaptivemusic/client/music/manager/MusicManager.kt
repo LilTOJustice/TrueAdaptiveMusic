@@ -461,7 +461,7 @@ class MusicManager(private val minecraft: Minecraft) {
                             && (instance is AbstractSoundInstance)
                             && (minecraft.player?.let {
                         Vec3(instance.x, instance.y, instance.z)
-                            .distanceToSqr(it.position()) <
+                            .distanceToSqr(it.position()) <=
                                 (instance.sound?.attenuationDistance ?: 0) * (instance.sound?.attenuationDistance ?: 0) * 4
                     } ?: false))
                 }
