@@ -141,7 +141,7 @@ class MusicManager(private val minecraft: Minecraft) {
         eventPool = treeResult.accumulatedEvents
 
         val isPaused = isPaused(minecraft)
-        val shouldStop = compatibilityMode ||
+        val shouldStopMain = compatibilityMode ||
                 packOptions.prioritySoundEvents.any {
                     it.id == vanillaSoundEvent?.getId() || it.id in currentVanillaSounds
                 } || shouldStopMain(minecraft, musicPlayer, musicToPlay, persistNodeMusic)
@@ -157,7 +157,7 @@ class MusicManager(private val minecraft: Minecraft) {
         )
 
         val mainTrackClamp =
-            if (shouldStop) {
+            if (shouldStopMain) {
                 0F
             }
             else if (musicPlayer.isTrackPlaying(EVENT_TRACK)) {
@@ -178,6 +178,19 @@ class MusicManager(private val minecraft: Minecraft) {
             ambienceTrack,
             if (isPaused) {
                 PAUSE_VOLUME
+            }
+            else {
+                1F
+            }
+        )
+
+        musicPlayer.clampTrackVolume(
+            EVENT_TRACK,
+            if (isPaused) {
+                PAUSE_VOLUME
+            }
+            else if (shouldStopEvent(minecraft)) {
+                0F
             }
             else {
                 1F
@@ -217,7 +230,7 @@ class MusicManager(private val minecraft: Minecraft) {
             invokeMusicEvent(OnEnterNodeEvent, EmptyEventInput())
         }
 
-        if (shouldStop) {
+        if (shouldStopMain) {
             closeParallelMusic()
 
             return
@@ -452,6 +465,10 @@ class MusicManager(private val minecraft: Minecraft) {
             return (musicToPlay.isEmpty() && !shouldPersist) ||
                     jukeboxPlaying(minecraft) ||
                     musicPlayer.isTrackPlaying(ON_DEMAND_TRACK)
+        }
+
+        private fun shouldStopEvent(minecraft: Minecraft): Boolean {
+            return jukeboxPlaying(minecraft)
         }
 
         private fun jukeboxPlaying(minecraft: Minecraft): Boolean {

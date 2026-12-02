@@ -8,6 +8,7 @@
 - TAM in-world music detection has improved, which should improve compatibility with mods that play in-world music
 - Screen detection now works for non-fabric, meaning the Screen predicate can now be used
 - Improved display of screen names when using the Screen predicate UI
+- Event music now pauses when in-world music plays
 
 Next up, [2.11](https://github.com/LilTOJustice/TrueAdaptiveMusic/milestone/23)
 
